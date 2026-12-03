@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>GablePay - an early idea for a virtual pay card app</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>html, body { margin: 0; } html { background: transparent; } </style><style>
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: #fff; }
+.gp-root { color: #0f172a; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.gp-hero { position: relative; overflow: hidden; padding: 52px 24px 56px; text-align: center; color: #fff;
+  background: radial-gradient(circle at 85% 10%, #7dd3fc 0, transparent 42%), linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #38bdf8 100%); }
+.gp-hero > * { position: relative; max-width: 680px; margin-left: auto; margin-right: auto; }
+.gp-badge { display: inline-block; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); font-size: 13px; font-weight: 600; margin-bottom: 22px; }
+.gp-hero h1 { margin: 0 auto 18px; font-size: 36px; line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; }
+.gp-hero h1 span { color: #bae6fd; }
+.gp-hero p { margin: 0 auto 8px; font-size: 17px; line-height: 1.6; opacity: .94; }
+.gp-cards { position: relative; height: 210px; max-width: 340px; margin: 24px auto 20px; }
+.gp-pay { position: absolute; width: 230px; height: 144px; border-radius: 18px; padding: 16px 18px; box-sizing: border-box; text-align: left; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 18px 36px rgba(10,25,80,.4); border: 1px solid rgba(255,255,255,.3); }
+.gp-pay1 { left: 0; top: 14px; transform: rotate(-8deg); background: linear-gradient(135deg, #0f172a, #1e3a8a); animation: gp-float1 5s ease-in-out infinite; }
+.gp-pay2 { right: 0; top: 40px; transform: rotate(6deg); background: linear-gradient(135deg, #ffffff, #bae6fd); color: #0f2a5c; animation: gp-float2 6s ease-in-out infinite; }
+.gp-chip { width: 34px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #fde68a, #f59e0b); opacity: .9; }
+.gp-dots { font-size: 15px; letter-spacing: .08em; opacity: .85; }
+.gp-paybot { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; opacity: .9; }
+.gp-paybot b { font-size: 14px; }
+@keyframes gp-float1 { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(-8deg); } }
+@keyframes gp-float2 { 0%,100% { transform: translateY(0) rotate(6deg); } 50% { transform: translateY(12px) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .gp-pay1, .gp-pay2 { animation: none; } }
+.gp-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #fff; color: #1d4ed8; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 10px 28px rgba(10,25,80,.3); }
+.gp-hero small { display: block; margin: 18px auto 0; font-size: 13px; line-height: 1.5; opacity: .85; }
+.gp-sec { padding: 52px 24px 0; max-width: 960px; margin: 0 auto; }
+.gp-sec h2 { margin: 0 0 24px; font-size: 26px; font-weight: 800; letter-spacing: -0.025em; text-align: center; }
+.gp-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+.gp-card { padding: 26px 24px; border-radius: 22px; background: #fff; border: 1px solid #dbe7fb; box-shadow: 0 12px 32px rgba(37,99,235,.10); }
+.gp-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 750; }
+.gp-ico + h3 { margin-top: 18px; }
+.gp-card p { margin: 0; font-size: 15px; line-height: 1.6; color: #475569; }
+.gp-card a { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: #1d4ed8; }
+.gp-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: #fff; }
+.gp-c1 .gp-ico { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+.gp-c2 .gp-ico { background: linear-gradient(135deg, #38bdf8, #2563eb); }
+.gp-c3 .gp-ico { background: linear-gradient(135deg, #38bdf8, #38bdf8); }
+.gp-note { margin: 20px auto 0; max-width: 620px; text-align: center; font-size: 14px; line-height: 1.6; color: #475569; }
+.gp-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.gp-steps li { display: flex; align-items: center; gap: 18px; padding: 18px 20px; border-radius: 20px; background: #eff6ff; }
+.gp-steps span { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #2563eb, #38bdf8); color: #fff; font-weight: 800; }
+.gp-steps p { margin: 0; font-size: 16px; line-height: 1.5; }
+.gp-trust { padding: 32px 26px; border-radius: 26px; color: #fff; text-align: center; background: linear-gradient(135deg, #0f172a, #1e3a8a); }
+.gp-trust h2 { color: #fff; margin-bottom: 18px; }
+.gp-shield { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 18px; display: grid; place-items: center; background: rgba(255,255,255,.14); color: #a5f3fc; }
+.gp-trust ul { list-style: none; margin: 0 auto 18px; padding: 0; max-width: 460px; text-align: left; display: grid; gap: 10px; }
+.gp-trust li { padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.1); font-size: 15px; }
+.gp-trust p { margin: 0 auto; max-width: 520px; font-size: 14px; line-height: 1.6; opacity: .82; }
+.gp-sale { padding: 36px 26px; border-radius: 26px; text-align: center; color: #0f2a5c; background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%); border: 1px solid #93c5fd; box-shadow: 0 16px 40px rgba(37,99,235,.15); }
+.gp-sale h2 { margin: 14px 0 12px; font-size: 26px; }
+.gp-sale p { margin: 0 auto 20px; max-width: 480px; font-size: 16px; line-height: 1.55; }
+.gp-tag { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(37,99,235,.15); font-size: 13px; font-weight: 700; }
+.gp-price { display: inline-flex; flex-direction: column; align-items: center; margin-bottom: 22px; padding: 14px 32px; border-radius: 20px; background: rgba(255,255,255,.7); }
+.gp-price b { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+.gp-price span { font-size: 13px; }
+.gp-btn-dark { background: #0f172a; color: #fff; box-shadow: 0 10px 24px rgba(15,23,42,.35); }
+.gp-sale small { display: block; margin: 16px auto 0; max-width: 460px; font-size: 13px; line-height: 1.5; }
+.gp-foot { padding: 40px 24px 44px; text-align: center; font-size: 13px; color: #64748b; }
+@media (min-width: 768px) {
+  .gp-hero { padding: 88px 48px 80px; }
+  .gp-hero h1 { font-size: 56px; }
+  .gp-hero p { font-size: 19px; }
+  .gp-sec { padding-top: 80px; }
+  .gp-grid { grid-template-columns: repeat(3, 1fr); }
+  .gp-two { grid-template-columns: repeat(2, 1fr); }
+  .gp-sec h2 { font-size: 34px; }
+  .gp-trust, .gp-sale { padding: 52px; }
+  .gp-sale h2 { font-size: 34px; }
+  .gp-cards { max-width: 420px; height: 230px; }
+  .gp-pay { width: 260px; height: 164px; }
+}
+
+.gp-cards{height:250px !important}
+.gp-sale h2{font-size:22px}.gp-sale{padding:32px 18px !important}.gp-dom{display:block;font-size:19px;white-space:nowrap}
+.gp-price b{font-size:30px;text-align:center}
+@media (min-width:768px){.gp-dom{font-size:34px}.gp-sale{padding:52px !important}.gp-sale h2{font-size:34px}.gp-price b{font-size:40px}}
+.gp-fc { position:absolute; width:230px; padding:16px 18px; border-radius:18px; box-sizing:border-box; text-align:left; box-shadow:0 18px 36px rgba(10,25,80,.35); border:1px solid rgba(255,255,255,.3); }
+.gp-fc small{display:block;font-size:11px;opacity:.7;margin:0 0 6px;max-width:none}
+.gp-fc b{display:block;font-size:15px;margin-bottom:8px}
+.gp-fc i{display:block;height:8px;border-radius:4px;background:currentColor;opacity:.18;margin-top:7px}
+.gp-fc1{left:0;top:10px;background:#fff;color:#0f172a;animation:gp-float1 5s ease-in-out infinite;transform:rotate(-6deg)}
+.gp-fc2{right:0;top:96px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;animation:gp-float2 6s ease-in-out infinite;transform:rotate(5deg)}
+@keyframes gp-float1{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(-6deg)}}
+@keyframes gp-float2{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(12px) rotate(5deg)}}
+@media (prefers-reduced-motion: reduce){.gp-fc1,.gp-fc2{animation:none}}
+@media (min-width:768px){.gp-fc{width:260px}}
+.gp-gold{color:#bae6fd}
+</style></head><body><div class="gp-root"><header class="gp-hero"><span class="gp-badge">Early idea · waitlist open</span><h1>A virtual pay card <span>for your online life. <svg viewBox="0 0 24 24" width="0.8em" height="0.8em" fill="currentColor" aria-hidden="true" style="vertical-align:-0.05em"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"></path></svg></span></h1><p>GablePay is a planned app that would give you a virtual card for online spending, with instant freeze and a clear view of where your money goes. Cards would be issued by a licensed partner. It is not built yet. Join the waitlist to hear if it opens.</p><div class="gp-cards"><div class="gp-pay gp-pay1" aria-hidden="true"><div class="gp-chip"></div><div class="gp-dots">•••• •••• •••• ••••</div><div class="gp-paybot"><span>Illustration</span><b>GablePay</b></div></div><div class="gp-pay gp-pay2" aria-hidden="true"><div class="gp-chip"></div><div class="gp-dots">•••• •••• •••• ••••</div><div class="gp-paybot"><span>Not a real card</span><b>GablePay</b></div></div></div><a class="gp-btn" href="mailto:taharmhamed7@gmail.com?subject=GablePay%20waitlist&amp;body=Add%20me%20to%20the%20GablePay%20waitlist.%0A%0AMy%20name%3A%20">Join the waitlist <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><small>Opens an email to the owner with a short note ready to send. No account, no payment details.</small></header><section class="gp-sec"><h2>What it will do</h2><div class="gp-grid"><article class="gp-card gp-c1"><div class="gp-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><h3>Instant virtual card</h3><p>Get a card inside the app and use it online. The idea is a card you can create in minutes.</p></article><article class="gp-card gp-c2"><div class="gp-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg></div><h3>Freeze in a tap</h3><p>Lost trust in a shop? Freeze the card from your phone and unfreeze it when you are ready.</p></article><article class="gp-card gp-c3"><div class="gp-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12.5 3 3 5-6"></path></svg></div><h3>Clear spending view</h3><p>See each payment as it happens, in one simple list, with no hidden steps.</p></article></div></section><section class="gp-sec"><h2>Why this idea</h2><div class="gp-grid gp-two"><article class="gp-card"><h3>Virtual cards are growing fast</h3><p>Juniper Research forecast that virtual card payment value will grow 235% by 2029, from USD 5.2 trillion in 2025. Forecasts are estimates.</p><a href="https://www.juniperresearch.com/press/virtual-card-transactions-to-soar-globally/">Source: Juniper Research</a></article><article class="gp-card"><h3>Security is a reason people switch</h3><p>PYMNTS reported in 2025 that payment security worries are pushing US consumers towards virtual cards for online shopping.</p><a href="https://www.pymnts.com/digital-payments/2025/payment-security-concerns-are-pushing-us-consumers-to-use-virtual-cards-online/">Source: PYMNTS</a></article></div><p class="gp-note">Card apps already exist, and a real card program needs a licensed partner and identity checks. GablePay would have to prove it is simpler. Fees, countries and features are not decided.</p></section><section class="gp-sec"><h2>How it will work</h2><ol class="gp-steps"><li><span>1</span><p>Sign up and verify your identity with the licensed card partner.</p></li><li><span>2</span><p>Create your virtual card in the app.</p></li><li><span>3</span><p>Pay online, watch each payment appear, and freeze the card any time.</p></li></ol></section><section class="gp-sec"><div class="gp-trust"><div class="gp-shield"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg></div><h2>An honest note</h2><ul><li>GablePay is an early idea. There is no app and no card yet.</li><li>Cards would be issued by a licensed partner. GablePay is not a bank.</li><li>Fees, supported countries and limits are not decided. Nothing here is a promise.</li><li>No users, reviews or partners are claimed. The cards shown are illustrations.</li></ul></div></section><section class="gp-sec"><div class="gp-sale"><span class="gp-tag">Domain for sale</span><h2>Want to start your own startup on <span class="gp-dom">GablePay.com?</span></h2><p>The GablePay.com domain is for sale to anyone who wants to build a startup on it.</p><div class="gp-price"><b>$1,300</b><span>Buy now price on Spaceship. Checkout and fees are handled by Spaceship.</span></div><a class="gp-btn gp-btn-dark" href="https://www.spaceship.com/domain-search/?query=gablepay.com" target="_blank" rel="noopener noreferrer">Buy now on Spaceship <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><small>The button opens this domain&#x27;s listing on Spaceship, where you can add it to your cart or make an offer. The buyer pays the price and Spaceship fees there.</small></div></section><footer class="gp-foot">Made with care <svg viewBox="0 0 24 24" width="0.8em" height="0.8em" fill="currentColor" aria-hidden="true" style="vertical-align:-0.05em"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"></path></svg>. The app is an early idea. Features described here are plans, not a live product.</footer></div></body></html>
